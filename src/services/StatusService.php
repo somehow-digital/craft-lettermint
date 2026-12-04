@@ -163,7 +163,7 @@ final class StatusService extends Component
 	/**
 	 * Includes disabled sites, as they may still send emails.
 	 *
-	 * @return array{0:?TokenStatus,1:?TeamApiData,2:CheckResult}
+	 * @return list{?TokenStatus, ?TeamApiData, CheckResult}
 	 */
 	private function check(Settings $settings, bool $withStats): array
 	{

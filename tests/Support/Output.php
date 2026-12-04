@@ -17,7 +17,7 @@ final class Output extends php_user_filter
 	/**
 	 * @template T
 	 * @param callable():T $callback
-	 * @return array{0:T,1:string,2:string} The result, and what was written to the standard output and error streams.
+	 * @return list{T, string, string} The result, and what was written to the standard output and error streams.
 	 */
 	public static function capture(callable $callback): array
 	{
