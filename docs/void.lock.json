@@ -3,23 +3,29 @@
   "source": {
     "compatibility_date": "2026-11-01",
     "name": "craft-lettermint",
-    "routes": [
-      {
-        "custom_domain": true,
-        "pattern": "craft-lettermint.somehow-digital.dev"
-      }
-    ]
-  },
-  "resolved": {
-    "compatibility_date": "2026-11-01",
-    "name": "craft-lettermint",
+    "preview_urls": true,
+    "previews": {},
     "routes": [
       {
         "custom_domain": true,
         "pattern": "craft-lettermint.somehow-digital.dev"
       }
     ],
-    "account_id": "5455564c18509e8c576d34d35cca8137"
+    "workers_dev": false
   },
-  "text": "{\n  \"compatibility_date\": \"2026-11-01\",\n  \"name\": \"craft-lettermint\",\n  \"routes\": [\n    {\n      \"custom_domain\": true,\n      \"pattern\": \"craft-lettermint.somehow-digital.dev\"\n    }\n  ],\n  \"account_id\": \"5455564c18509e8c576d34d35cca8137\"\n}\n"
+  "resolved": {
+    "compatibility_date": "2026-11-01",
+    "name": "craft-lettermint",
+    "preview_urls": true,
+    "routes": [
+      {
+        "custom_domain": true,
+        "pattern": "craft-lettermint.somehow-digital.dev"
+      }
+    ],
+    "workers_dev": false,
+    "account_id": "5455564c18509e8c576d34d35cca8137",
+    "previews": {}
+  },
+  "text": "{\n  \"compatibility_date\": \"2026-11-01\",\n  \"name\": \"craft-lettermint\",\n  \"preview_urls\": true,\n  \"routes\": [\n    {\n      \"custom_domain\": true,\n      \"pattern\": \"craft-lettermint.somehow-digital.dev\"\n    }\n  ],\n  \"workers_dev\": false,\n  \"account_id\": \"5455564c18509e8c576d34d35cca8137\",\n  \"previews\": {}\n}\n"
 }
