@@ -196,7 +196,7 @@ importers:
         version: 1.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))(cspell@10.7.0)
       '@somehow-digital/cspell-dictionary':
         specifier: ^2.0.0
-        version: 2.20.0(cspell@10.7.0)
+        version: 2.21.0(cspell@10.7.0)
       vite-plus:
         specifier: 1.9.0
         version: 1.9.0(@astrojs/compiler-rs@0.5.3)(@types/node@26.6.11)(@vitest/ui@5.1.2)(@volar/typescript@2.4.31(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
@@ -3115,8 +3115,8 @@ packages:
     peerDependencies:
       cspell: ^8.8.1 || ^9.0.0 || ^10.0.0
 
-  '@somehow-digital/cspell-dictionary@2.20.0':
-    resolution: {integrity: sha512-VEPzBpLu8YAD9Zivx73tGU4pLB4pF3CJZpkiTpGbykvT3oviCvpTsYeA0t3VGL1nkfx2C4ududN+fE1/eRo81g==}
+  '@somehow-digital/cspell-dictionary@2.21.0':
+    resolution: {integrity: sha512-YSK4XPQQR05PQRdx8Tg1ImCT6xKKa8G4O8V4A090Vo7CgM352Dy0e9yslLFH9iDgbst2zoyzSwlU0hwi4Kw7WQ==}
     engines: {node: '>=22', pnpm: '>=12'}
     peerDependencies:
       cspell: ^8.13.0 || ^9.0.0 || ^10.0.0
@@ -9162,7 +9162,7 @@ snapshots:
       cspell: 10.7.0
       cspell-lib: 10.7.0
 
-  '@somehow-digital/cspell-dictionary@2.20.0(cspell@10.7.0)':
+  '@somehow-digital/cspell-dictionary@2.21.0(cspell@10.7.0)':
     dependencies:
       '@cspell/dict-de-de': 4.1.4
       cspell: 10.7.0
