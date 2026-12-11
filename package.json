@@ -12,8 +12,7 @@
 		"build": "vp run -r build",
 		"preview": "vp run -r preview",
 		"lint": "vp run -r lint",
-		"fix": "vp run -r fix",
-		"deploy": "vp run docs#deploy"
+		"fix": "vp run -r fix"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "^21.0.0",
