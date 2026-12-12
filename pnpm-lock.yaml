@@ -208,7 +208,7 @@ importers:
         version: 7.4.0(supports-color@11.0.0)
       '@astrojs/starlight':
         specifier: ^0.43.0
-        version: 0.43.2(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(astro@7.5.0(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@types/node@26.6.12)(@typescript-eslint/types@8.74.0)(@volar/typescript@2.4.31(typescript@6.0.3))(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(supports-color@11.0.0)(typescript@6.0.3)
+        version: 0.43.3(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(astro@7.5.0(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@types/node@26.6.12)(@typescript-eslint/types@8.74.0)(@volar/typescript@2.4.31(typescript@6.0.3))(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(supports-color@11.0.0)(typescript@6.0.3)
       '@fontsource-variable/gabarito':
         specifier: ^5.3.0
         version: 5.3.1
@@ -528,8 +528,8 @@ packages:
   '@astrojs/sitemap@3.7.7':
     resolution: {integrity: sha512-77P0VjOBTMG1wi0IfpauhoC6R05EBgPtST6V/5SBeml+UrZyn1Lip49exxIvmKSGtA+YNkmipjsezdb46fdpfQ==}
 
-  '@astrojs/starlight@0.43.2':
-    resolution: {integrity: sha512-ZKNLpDdlExdVD3EugTUtJx4bUPcIBIZwgpm9sR4bDgHOn9u42x5GVgMQPlyPpXdechjadb0URJLQE6oPm0F3vw==}
+  '@astrojs/starlight@0.43.3':
+    resolution: {integrity: sha512-/VsF4gyWoJeoVvjWe40xHrL6b7SOWX72UPbvaVb8jeMso9GVWn9zY2OxjLWZLHr899D2fy+l9szFGsti3mfFvA==}
     peerDependencies:
       '@astrojs/markdown-remark': ^7.3.0
       astro: ^7.2.10
@@ -7320,7 +7320,7 @@ snapshots:
       sitemap: 10.0.0
       zod: 4.6.7
 
-  '@astrojs/starlight@0.43.2(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(astro@7.5.0(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@types/node@26.6.12)(@typescript-eslint/types@8.74.0)(@volar/typescript@2.4.31(typescript@6.0.3))(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@astrojs/starlight@0.43.3(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(astro@7.5.0(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@types/node@26.6.12)(@typescript-eslint/types@8.74.0)(@volar/typescript@2.4.31(typescript@6.0.3))(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@astrojs/markdown-satteri': 0.4.10
       '@astrojs/mdx': 8.1.6(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@astrojs/markdown-satteri@0.4.10)(astro@7.5.0(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@types/node@26.6.12)(@typescript-eslint/types@8.74.0)(@volar/typescript@2.4.31(typescript@6.0.3))(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))
@@ -7345,7 +7345,6 @@ snapshots:
       pagefind: 1.6.0
       remark-directive: 4.0.0(supports-color@11.0.0)
       satteri: 0.10.5
-      ultrahtml: 1.7.0
       unified: 11.0.5
       unist-util-visit: 5.2.0
       vfile: 6.0.3
