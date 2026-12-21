@@ -134,7 +134,7 @@ function loggedWarnings(): array
 	$warnings = [];
 
 	foreach (Craft::getLogger()->messages as $message) {
-		if (is_array($message) && $message[1] === Logger::LEVEL_WARNING && $message[2] === 'lettermint') {
+		if ($message[1] === Logger::LEVEL_WARNING && $message[2] === 'lettermint') {
 			$warnings[] = assertString($message[0]);
 		}
 	}
