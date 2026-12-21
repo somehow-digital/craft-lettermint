@@ -11,6 +11,7 @@
 		"dev": "vp run -r dev",
 		"build": "vp run -r build",
 		"deploy": "vp run -r deploy",
+		"deploy:preview": "vp run -r deploy:preview",
 		"preview": "vp run -r preview",
 		"lint": "vp run -r lint",
 		"fix": "vp run -r fix"
