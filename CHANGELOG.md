@@ -9,6 +9,7 @@
 ### Fixed
 
 - Pro: The widget shows an error when the team can't be loaded.
+- Pro: Loading the utility or the widget no longer blocks other control panel requests.
 
 ## [3.0.0] - 2026-11-13
 

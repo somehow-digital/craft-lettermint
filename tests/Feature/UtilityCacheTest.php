@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use craft\enums\CmsEdition;
 use craft\mail\transportadapters\Sendmail;
+use craft\web\Session;
 use craft\web\View;
 use GuzzleHttp\Psr7\Response as GuzzleResponse;
 use Psr\Http\Message\RequestInterface;
@@ -142,6 +143,28 @@ it('loads the data again with a post request, as the refresh button does', funct
 	'utility' => [LettermintUtility::ACTION, 'content'],
 	'widget' => [LettermintWidget::ACTION, 'widget'],
 ]);
+
+it('closes the session before requesting Lettermint, so other requests of the user do not wait', function (string $action): void {
+	$session = new class () extends Session {
+		public bool $closed = false;
+
+		public function close(): void
+		{
+			$this->closed = true;
+		}
+	};
+	Craft::$app->set('session', $session);
+	$closed = [];
+	$this->http(static function (RequestInterface $request) use ($session, &$closed): ResponseInterface {
+		$closed[] = $session->closed;
+
+		return teamApiResponses(TEAM_API_RESPONSES)($request);
+	});
+
+	utilityAction($action);
+
+	expect(array_unique($closed))->toBe([true]);
+})->with([LettermintUtility::ACTION, LettermintWidget::ACTION]);
 
 it('returns the parts that replace the ones of the page', function (): void {
 	$utility = utilityAction(LettermintUtility::ACTION);
