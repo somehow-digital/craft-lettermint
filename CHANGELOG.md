@@ -5,6 +5,7 @@
 ### Changed
 
 - Pro: The utility and the widget now look the same.
+- Pro: The utility, the widget and the health check load faster, as they request Lettermint in parallel.
 
 ### Fixed
 

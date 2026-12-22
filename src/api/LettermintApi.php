@@ -27,23 +27,43 @@ final readonly class LettermintApi
 	private const TIMEOUT = 5;
 
 	/**
-	 * @param Closure():ClientInterface $http Creates the HTTP client for each SDK client.
+	 * @param Closure():ClientInterface $http Creates the HTTP client for each check.
 	 */
 	public function __construct(
 		private Closure $http,
 	) {}
 
 	/**
+	 * Checks the project token and reads the team API in parallel.
+	 *
+	 * @return list{?TokenStatus, ?TeamApiData} Each null without its token.
+	 */
+	public function check(
+		#[SensitiveParameter]
+		?string $token,
+		#[SensitiveParameter]
+		?string $teamToken = null,
+		?string $projectId = null,
+		bool $withStats = false,
+	): array {
+		$http = new ParallelClient(($this->http)());
+		$tokenStatus = ParallelClient::start(fn(): ?TokenStatus => $this->tokenStatus($http, $token));
+		$api = $teamToken !== null ? (new TeamApi($http, $teamToken))->load($projectId, $withStats) : null;
+
+		return [$tokenStatus(), $api];
+	}
+
+	/**
 	 * Status of a project (sending) token, or null without one.
 	 */
-	public function tokenStatus(#[SensitiveParameter] ?string $token): ?TokenStatus
+	private function tokenStatus(ParallelClient $http, #[SensitiveParameter] ?string $token): ?TokenStatus
 	{
 		if ($token === null || $token === '') {
 			return null;
 		}
 
 		try {
-			(new Lettermint(sendingToken: $token, timeout: self::TIMEOUT, httpClient: ($this->http)()))->ping();
+			(new Lettermint(sendingToken: $token, timeout: self::TIMEOUT, httpClient: $http))->ping();
 
 			$status = TokenStatus::Valid;
 		} catch (AuthenticationException|LettermintConfigException) {
@@ -54,10 +74,5 @@ final readonly class LettermintApi
 		}
 
 		return $status;
-	}
-
-	public function teamApi(#[SensitiveParameter] string $token, ?string $projectId = null, bool $withStats = false): TeamApiData
-	{
-		return (new TeamApi(($this->http)(), $token))->load($projectId, $withStats);
 	}
 }

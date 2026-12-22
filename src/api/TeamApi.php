@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SomehowDigital\Craft\Lettermint\api;
 
+use Closure;
 use DateTimeImmutable;
 use DateTimeZone;
-use GuzzleHttp\ClientInterface;
 use Lettermint\Exceptions\AuthenticationException;
 use Lettermint\Exceptions\LettermintConfigException;
 use Lettermint\Exceptions\LettermintException;
@@ -23,11 +23,11 @@ use SomehowDigital\Craft\Lettermint\models\Team;
 use SomehowDigital\Craft\Lettermint\models\TeamApiData;
 
 /**
- * Reads the team, usage, project and stats from the team API, skipping further requests once the token is rejected.
+ * Reads the team, then its usage, project and stats in parallel, unless the token is rejected for the team.
  *
  * @internal
  */
-final class TeamApi
+final readonly class TeamApi
 {
 	/**
 	 * Maximum number of domains listed.
@@ -39,12 +39,10 @@ final class TeamApi
 	 */
 	private const TIMEOUT = 10;
 
-	private bool $rejected = false;
-
 	public function __construct(
-		private readonly ClientInterface $http,
+		private ParallelClient $http,
 		#[SensitiveParameter]
-		private readonly string $token,
+		private string $token,
 	) {}
 
 	/**
@@ -53,70 +51,96 @@ final class TeamApi
 	 */
 	public function load(?string $projectId = null, bool $withStats = false): TeamApiData
 	{
-		$team = $this->read(static fn(Lettermint $client): Team => Mapper::team($client->team->retrieve()));
-		$usage = $this->read(static fn(Lettermint $client): ?Period => Mapper::usage($client->team->usage()));
-		$project = $projectId !== null ? $this->project($projectId) : null;
-		$stats = null;
+		$team = $this->read(static fn(Lettermint $client): Team => Mapper::team($client->team->retrieve()))();
 
-		if ($withStats && null !== $id = $project?->data?->id) {
-			$today = new DateTimeImmutable('today', new DateTimeZone('UTC'));
+		if ($team->error === ApiError::Invalid) {
+			$rejected = ApiResult::failed(ApiError::Invalid);
 
-			$stats = $this->read(static fn(Lettermint $client): Stats => Mapper::stats($client->stats->retrieve([
-				'from' => $today->modify(sprintf('-%d days', Stats::DAYS - 1))->format('Y-m-d'),
-				'to' => $today->format('Y-m-d'),
-				'project_id' => $id,
-			])));
+			return new TeamApiData($team, $rejected, $projectId !== null ? $rejected : null);
 		}
 
-		return new TeamApiData($team, $usage, $project, $stats);
+		$usage = $this->read(static fn(Lettermint $client): ?Period => Mapper::usage($client->team->usage()));
+
+		if ($projectId === null) {
+			return new TeamApiData($team, $usage());
+		}
+
+		$project = $this->project($projectId);
+		$stats = $withStats ? $this->stats($projectId) : null;
+		$loaded = $project();
+
+		return new TeamApiData($team, $usage(), $loaded, $loaded->data instanceof Project && $stats instanceof Closure ? $stats() : null);
 	}
 
 	/**
 	 * Takes domain statuses from the domain list, as a project's domains lack them. A rejected list rejects the
 	 * project too.
 	 *
-	 * @return ApiResult<Project>
+	 * @return Closure():ApiResult<Project>
 	 */
-	private function project(string $projectId): ApiResult
+	private function project(string $projectId): Closure
 	{
 		$project = $this->read(static fn(Lettermint $client): Project => Mapper::project($client->projects->retrieve($projectId, [
 			'include' => ['routes', 'domains'],
 		])));
 
-		$data = $project->data;
-
-		if (!$data instanceof Project || null === $id = $data->id) {
-			return $project;
-		}
-
-		$listed = $this->read(static fn(Lettermint $client): array => Mapper::domains($client->domains->list([
+		$domains = $this->read(static fn(Lettermint $client): array => Mapper::domains($client->domains->list([
 			'page' => ['size' => self::PAGE_SIZE],
 			'sort' => ['domain'],
-			'filter' => ['project' => $id],
+			'filter' => ['project' => $projectId],
 		])->get('data')));
 
-		return $listed->error === ApiError::Invalid
-			? ApiResult::failed(ApiError::Invalid)
-			: ApiResult::loaded($data->withStatuses($listed->data ?? []));
+		return static function () use ($project, $domains): ApiResult {
+			$loaded = $project();
+			$listed = $domains();
+
+			if ($listed->error === ApiError::Invalid) {
+				return ApiResult::failed(ApiError::Invalid);
+			}
+
+			return $loaded->data instanceof Project
+				? ApiResult::loaded($loaded->data->withStatuses($listed->data ?? []))
+				: $loaded;
+		};
+	}
+
+	/**
+	 * @return Closure():ApiResult<Stats>
+	 */
+	private function stats(string $projectId): Closure
+	{
+		$today = new DateTimeImmutable('today', new DateTimeZone('UTC'));
+
+		return $this->read(static fn(Lettermint $client): Stats => Mapper::stats($client->stats->retrieve([
+			'from' => $today->modify(sprintf('-%d days', Stats::DAYS - 1))->format('Y-m-d'),
+			'to' => $today->format('Y-m-d'),
+			'project_id' => $projectId,
+		])));
+	}
+
+	/**
+	 * Starts the request; the returned function waits for its result.
+	 *
+	 * @template T
+	 * @param Closure(Lettermint):T $request
+	 * @return Closure():ApiResult<T>
+	 */
+	private function read(Closure $request): Closure
+	{
+		return ParallelClient::start(fn(): ApiResult => $this->result($request));
 	}
 
 	/**
 	 * @template T
-	 * @param callable(Lettermint):T $request
+	 * @param Closure(Lettermint):T $request
 	 * @return ApiResult<T>
 	 */
-	private function read(callable $request): ApiResult
+	private function result(Closure $request): ApiResult
 	{
-		if ($this->rejected) {
-			return ApiResult::failed(ApiError::Invalid);
-		}
-
 		try {
 			return ApiResult::loaded($request(new Lettermint(teamToken: $this->token, timeout: self::TIMEOUT, httpClient: $this->http)));
 		} catch (AuthenticationException|LettermintConfigException) {
 			// The SDK rejects tokens that aren't valid header values.
-			$this->rejected = true;
-
 			$error = ApiError::Invalid;
 		} catch (PermissionException) {
 			$error = ApiError::Forbidden;

@@ -167,8 +167,7 @@ final class StatusService extends Component
 	 */
 	private function check(Settings $settings, bool $withStats): array
 	{
-		$api = $settings->teamToken !== null ? $this->api->teamApi($settings->teamToken, $settings->projectId, $withStats) : null;
-		$tokenStatus = $this->api->tokenStatus($settings->token);
+		[$tokenStatus, $api] = $this->api->check($settings->token, $settings->teamToken, $settings->projectId, $withStats);
 
 		return [$tokenStatus, $api, Checks::build($settings, $tokenStatus, $api, Craft::$app->getSites()->getAllSites(true))];
 	}

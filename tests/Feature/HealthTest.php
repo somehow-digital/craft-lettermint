@@ -297,8 +297,8 @@ it('only requests what the checks need', function (): void {
 
 	checkHealth();
 
-	expect(requestPaths($requests))->toBe([...TEAM_REQUESTS, '/projects/project-1', '/domains', '/ping']);
-	expect(urldecode($requests->getArrayCopy()[2]->getUri()->getQuery()))->toBe('include=routes,domains');
+	expect(requestPaths($requests))->toBe(['/ping', ...TEAM_REQUESTS, '/projects/project-1', '/domains']);
+	expect(urldecode($requests->getArrayCopy()[3]->getUri()->getQuery()))->toBe('include=routes,domains');
 });
 
 it('requests no project without a project', function (): void {
@@ -307,17 +307,8 @@ it('requests no project without a project', function (): void {
 
 	['data' => $data] = checkHealth();
 
-	expect(requestPaths($requests))->toBe([...TEAM_REQUESTS, '/ping']);
+	expect(requestPaths($requests))->toBe(['/ping', ...TEAM_REQUESTS]);
 	expect(checkStatuses($data))->not->toHaveKey('delivery');
-});
-
-it('lists no domains without a project', function (): void {
-	healthEmail(['teamToken' => 'team-secret', 'projectId' => 'unknown']);
-	$requests = $this->http(healthResponses());
-
-	checkHealth();
-
-	expect(requestPaths($requests))->toBe([...TEAM_REQUESTS, '/projects/unknown', '/ping']);
 });
 
 it('stops requesting the team API once it rejects the team token', function (): void {
@@ -327,7 +318,7 @@ it('stops requesting the team API once it rejects the team token', function (): 
 	checkHealth();
 
 	// No usage request after the rejection, but the project token is still pinged.
-	expect(requestPaths($requests))->toBe(['/team', '/ping']);
+	expect(requestPaths($requests))->toBe(['/ping', '/team']);
 });
 
 it('caches the report for a minute', function (): void {

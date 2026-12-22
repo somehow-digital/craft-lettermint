@@ -15,6 +15,8 @@ use Psr\Http\Message\ResponseInterface;
 use SomehowDigital\Craft\Lettermint\Adapter;
 use SomehowDigital\Craft\Lettermint\api\LettermintApi;
 use SomehowDigital\Craft\Lettermint\enums\Edition;
+use SomehowDigital\Craft\Lettermint\enums\TokenStatus;
+use SomehowDigital\Craft\Lettermint\models\TeamApiData;
 use SomehowDigital\Craft\Lettermint\Plugin;
 use SomehowDigital\Craft\Lettermint\Tests\Support\Sites;
 use SomehowDigital\Craft\Lettermint\Tests\TestCase;
@@ -98,6 +100,19 @@ function adapter(array $settings = []): Adapter
 function lettermintApi(): LettermintApi
 {
 	return assertInstance(Craft::$container->get(LettermintApi::class), LettermintApi::class);
+}
+
+/**
+ * Reads the team API without checking a project token.
+ */
+function teamApi(string $token, ?string $projectId = null, bool $withStats = false): TeamApiData
+{
+	return assertInstance(lettermintApi()->check(null, $token, $projectId, $withStats)[1], TeamApiData::class);
+}
+
+function tokenStatus(?string $token): ?TokenStatus
+{
+	return lettermintApi()->check($token)[0];
 }
 
 function webRequest(): Request

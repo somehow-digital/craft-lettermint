@@ -230,7 +230,7 @@ it('requests nothing but the team without a project', function (): void {
 		->not->toContain('lettermint-stats');
 
 	expect(array_map(static fn(RequestInterface $request): string => $request->getUri()->getPath(), $requests->getArrayCopy()))
-		->toBe(['/v1/team', '/v1/team/usage', PING_PATH]);
+		->toBe([PING_PATH, '/v1/team', '/v1/team/usage']);
 });
 
 it('shows the statistics and domains of the project only', function (): void {
