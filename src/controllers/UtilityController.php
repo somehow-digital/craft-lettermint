@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace SomehowDigital\Craft\Lettermint\controllers;
 
+use Craft;
 use craft\web\Controller;
+use craft\web\Session;
 use SomehowDigital\Craft\Lettermint\models\UtilityData;
 use SomehowDigital\Craft\Lettermint\Plugin;
 use SomehowDigital\Craft\Lettermint\utilities\LettermintUtility;
@@ -48,6 +50,11 @@ final class UtilityController extends Controller
 		if (!LettermintUtility::isAccessible()) {
 			throw new ForbiddenHttpException();
 		}
+
+		// Otherwise the user's other requests wait for Lettermint too, as PHP locks the session.
+		/** @var Session $session */
+		$session = Craft::$app->getSession();
+		$session->close();
 
 		$status = Plugin::instance()->getStatus();
 
