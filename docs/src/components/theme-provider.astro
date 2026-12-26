@@ -1,6 +1,8 @@
 ---
-import '@fontsource-variable/gabarito/index.css';
+import { Font } from 'astro:assets';
 ---
+
+<Font cssVariable="--font-gabarito" preload />
 
 <script is:inline>
 	document.documentElement.dataset.theme = 'dark';
