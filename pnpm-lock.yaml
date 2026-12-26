@@ -210,11 +210,11 @@ importers:
         specifier: ^0.43.0
         version: 0.43.4(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@types/node@26.6.12)(@typescript-eslint/types@8.74.0)(@volar/typescript@2.4.31(typescript@6.0.3))(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(supports-color@11.0.0)(typescript@6.0.3)
       '@fontsource-variable/gabarito':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/gabarito':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       astro:
         specifier: ^7.2.10
         version: 7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@11.0.0))(@types/node@26.6.12)(@typescript-eslint/types@8.74.0)(@volar/typescript@2.4.31(typescript@6.0.3))(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
@@ -1883,11 +1883,11 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.4':
     resolution: {integrity: sha512-cfjqsNh4oYikxFeylXKhZ0BxvrwIIztu+g5JFFObYMO3YTmHwv66DrHCh91wTgTGz0q4+Tj/iTIYkngqCpX0Cg==}
 
-  '@fontsource-variable/gabarito@5.3.1':
-    resolution: {integrity: sha512-jQLTDOGzJ/45XxKIVjtjzznNn9Q2f5X8LAYkFTrjP0jPd9BYL6RAxTkbLUCQ6r5S0z0Ebmvjqw9654qzN96EHQ==}
+  '@fontsource-variable/gabarito@6.0.0':
+    resolution: {integrity: sha512-IN/BAAkPkBMyVUvlE+abc/rVHFctQQgOViJtjvDubX369nPmrybDFkXvW9r64W+aVgm+E8Xwr6l3HLo9U6+auA==}
 
-  '@fontsource/gabarito@5.3.1':
-    resolution: {integrity: sha512-W5S9d3eus/4yEyMyR0LIbcgTlSSAC09UmLNQoMntZL48c88l+elu+hFqirD/CnGXSBKkqcGTTbLGTakdaOK4mQ==}
+  '@fontsource/gabarito@6.0.0':
+    resolution: {integrity: sha512-/ndWaPhO5dOQFXwTCIRivR3Kf+ZVlKK/0Rl6B3+tIqkk2ELpZMqFHRs2HC/ZDSTWw+Pyt2Q9WK8JoyM4GLXhfA==}
 
   '@hono/bun@1.0.3':
     resolution: {integrity: sha512-1wbXG+EUJw7q96U/KOLudYF3Qd8FAvmteh/p7oFofEYcpuOD7Y3B0l6alafU4+58ubtEldIW+gMDNGBIQ+VEQQ==}
@@ -8489,9 +8489,9 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.4
 
-  '@fontsource-variable/gabarito@5.3.1': {}
+  '@fontsource-variable/gabarito@6.0.0': {}
 
-  '@fontsource/gabarito@5.3.1': {}
+  '@fontsource/gabarito@6.0.0': {}
 
   '@hono/bun@1.0.3(hono@4.13.27)':
     dependencies:
