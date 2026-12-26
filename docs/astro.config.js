@@ -1,9 +1,25 @@
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
 	base: '/',
+	fonts: [
+		{
+			cssVariable: '--font-gabarito',
+			name: 'Gabarito',
+			options: {
+				variants: [
+					{
+						src: ['@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2'],
+						style: 'normal',
+						weight: '400 900',
+					},
+				],
+			},
+			provider: fontProviders.local(),
+		},
+	],
 	// The default processor leaves the code blocks of Markdown pages without their highlighting styles.
 	markdown: {
 		processor: unified(),

@@ -4,7 +4,7 @@
 :root[data-theme='dark'] {
 	color-scheme: dark;
 
-	--sl-font: 'Gabarito Variable', ui-sans-serif, system-ui, sans-serif;
+	--sl-font: var(--font-gabarito);
 
 	--sl-color-white: #f0f0f0;
 	--sl-color-gray-1: #d6d6d6;
