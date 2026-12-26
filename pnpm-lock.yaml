@@ -251,7 +251,7 @@ importers:
         version: 6.0.3
       void:
         specifier: ^1.6.2
-        version: 1.19.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(@volar/typescript@2.4.31(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(arktype@3.0.2)(hono@4.13.27)(kysely@0.29.9)(valibot@1.6.0(typescript@6.0.3))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7)
+        version: 1.20.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(@volar/typescript@2.4.31(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(arktype@3.0.2)(hono@4.13.27)(kysely@0.29.9)(valibot@1.6.0(typescript@6.0.3))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7)
 
 packages:
 
@@ -3586,20 +3586,20 @@ packages:
   '@vitest/utils@5.1.2':
     resolution: {integrity: sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ==}
 
-  '@void/deploy-cloudflare@1.19.1':
-    resolution: {integrity: sha512-Kb8hHxEOxVEed5Slhvi+ADfqXiDdlyGavxrp1bnJFR2bI4a/an7oQdM0yBcz67zxmHFkHVpeC9yorSNI9WucaQ==}
+  '@void/deploy-cloudflare@1.20.1':
+    resolution: {integrity: sha512-mVzFkU+JMEPHI2G8oKTTmwku1DXL3EGEROwV+R+fMfFQRl4WBAniXw5YGF7/6X9QOS/x7gccxEd/LiTwPS9K1A==}
 
-  '@void/deploy-core@1.19.1':
-    resolution: {integrity: sha512-FFvPzh9leXciB9aIeLC/58FMbB4668XVGdzHumzYM0tvuqpm0J6aUHVmL6CE52oOl91qZx7sP7ZQOhHwJVxecA==}
+  '@void/deploy-core@1.20.1':
+    resolution: {integrity: sha512-5QPWn7PwAETE7TZ67bZ/QhhqpZl19nJtEw531ggY4iP0hIwECuSksHPaWXxO/0xwvQNob9aXdcMo27NGfISjWQ==}
 
-  '@void/edge@1.19.1':
-    resolution: {integrity: sha512-chz3cYMeUwbasgeznDSl2bGLmY6C3pakfzw9tu66vav9muqGWuOaXoxsD60zhyW17LWXA5pfc89wjmU6ng2G4A==}
+  '@void/edge@1.20.1':
+    resolution: {integrity: sha512-hAe3SWzhSD8WvRhRDhoqO1EZ1PkvQ6ElKVwdy/KjdWGERxzfz1UCgtFTQ9Trvtj41h8ClCEz73j/rIy9S8s7uQ==}
 
-  '@void/isr@1.19.1':
-    resolution: {integrity: sha512-kJvQxfDSyKCL8vAnC8EY+ULT3A5qyB3dehfQWYXZXi3qe/gaoPfKcxq4fru/g/+2p6qJjKpRKCZ8MJthIVX9WQ==}
+  '@void/isr@1.20.1':
+    resolution: {integrity: sha512-e7QuUcfYFMIkFGK08TQgJ+I9dt3/xkXXy/0poz/kOHJETsZYDmEWWBT6Boi/BSchhQqtKDYMIa5ClhkfedoWKw==}
 
-  '@void/platform@1.19.1':
-    resolution: {integrity: sha512-b0T3nI1ZNDUfG+Snrfex+U1z2l5crOg3gpREEUZ8r3gEAOoW5kBFicboh+L7zyQEPDXQp/zK7sPkhtZmg6+hhA==}
+  '@void/platform@1.20.1':
+    resolution: {integrity: sha512-K1HqVXe+JOfzhKhH+VY4mbOYDqyolk1HeWHI7KMIXr0TtPDwwDbErxFndnYIzjT9utqDh7qYlH4V30U1e7PGbg==}
 
   '@voidzero-dev/vite-plus-core@8.4.5000':
     resolution: {integrity: sha512-5kN7qyccFYGqSuC8mgjMw6laB071PtCHRegdIH4VEEqtJKBW08m/tKXD2e1e5AsUuXT9JTvIsmvt6zJDyVNMdA==}
@@ -6728,8 +6728,8 @@ packages:
       jsdom:
         optional: true
 
-  void@1.19.1:
-    resolution: {integrity: sha512-m4XK/xMJmAymZtAg56zKNXYTtG0pxIOTfU4Aj3/8CZBM1YtUGisXSZazE9wp28uRnyz1GSWYggwOo5SiH7cBeg==}
+  void@1.20.1:
+    resolution: {integrity: sha512-/hh0CUrQaK3zRLW+yeeeYb9HqotADdbIFe+/dbs61CbYvS2kQU3sSJqHNgK8cr8dmuIi7aRqcykO3sf7mouU6w==}
     engines: {node: ^24.22.0 || >=26.12.0}
     hasBin: true
     peerDependencies:
@@ -9761,25 +9761,25 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
-  '@void/deploy-cloudflare@1.19.1':
+  '@void/deploy-cloudflare@1.20.1':
     dependencies:
-      '@void/deploy-core': 1.19.1
+      '@void/deploy-core': 1.20.1
       jsonc-parser: 3.3.1
 
-  '@void/deploy-core@1.19.1': {}
+  '@void/deploy-core@1.20.1': {}
 
-  '@void/edge@1.19.1':
+  '@void/edge@1.20.1':
     dependencies:
-      '@void/deploy-core': 1.19.1
+      '@void/deploy-core': 1.20.1
 
-  '@void/isr@1.19.1':
+  '@void/isr@1.20.1':
     dependencies:
       '@cloudflare/workers-types': 5.20261217.1
-      '@void/edge': 1.19.1
+      '@void/edge': 1.20.1
 
-  '@void/platform@1.19.1':
+  '@void/platform@1.20.1':
     dependencies:
-      '@void/deploy-core': 1.19.1
+      '@void/deploy-core': 1.20.1
       pathslash: 0.1.0
 
   '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(@volar/typescript@2.4.31(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)':
@@ -13666,7 +13666,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  void@1.19.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(@volar/typescript@2.4.31(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(arktype@3.0.2)(hono@4.13.27)(kysely@0.29.9)(valibot@1.6.0(typescript@6.0.3))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7):
+  void@1.20.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(@volar/typescript@2.4.31(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1))(arktype@3.0.2)(hono@4.13.27)(kysely@0.29.9)(valibot@1.6.0(typescript@6.0.3))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7):
     dependencies:
       '@cloudflare/build-output-utils': 1.0.5
       '@cloudflare/config': 1.3.1
@@ -13680,11 +13680,11 @@ snapshots:
       '@hono/bun': 1.0.3(hono@4.13.27)
       '@hono/deno': 1.0.6(hono@4.13.27)
       '@napi-rs/keyring': 2.1.3
-      '@void/deploy-cloudflare': 1.19.1
-      '@void/deploy-core': 1.19.1
-      '@void/edge': 1.19.1
-      '@void/isr': 1.19.1
-      '@void/platform': 1.19.1
+      '@void/deploy-cloudflare': 1.20.1
+      '@void/deploy-core': 1.20.1
+      '@void/edge': 1.20.1
+      '@void/isr': 1.20.1
+      '@void/platform': 1.20.1
       better-auth: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261217.1)(better-sqlite3@13.2.0)(kysely@0.29.9)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)(vitest@5.1.2)
       better-sqlite3: 13.2.0
       blake3-jit: 1.1.1
