@@ -1,7 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import medium from '@fontsource/gabarito/files/gabarito-latin-500-normal.woff?inline';
-import semibold from '@fontsource/gabarito/files/gabarito-latin-600-normal.woff?inline';
-import bold from '@fontsource/gabarito/files/gabarito-latin-700-normal.woff?inline';
+import medium from '@fontsource/gabarito/files/gabarito-latin-500-normal.woff2?inline';
+import semibold from '@fontsource/gabarito/files/gabarito-latin-600-normal.woff2?inline';
+import bold from '@fontsource/gabarito/files/gabarito-latin-700-normal.woff2?inline';
 import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { render as takumi } from 'takumi-js';
