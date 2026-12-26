@@ -28,7 +28,7 @@
 		"ext-mbstring": "*",
 		"craftcms/cms": "^5.8.0",
 		"guzzlehttp/guzzle": "^7.2",
-		"guzzlehttp/promises": "^1.4 || ^2.0",
+		"guzzlehttp/promises": "^1.4 || ^2.0 || ^3.0",
 		"lettermint/lettermint-php": "^3.3",
 		"lettermint/symfony-mailer": "^1.1.0",
 		"psr/http-message": "^1.1 || ^2.0",
