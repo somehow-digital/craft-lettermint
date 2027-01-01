@@ -10,6 +10,7 @@ optimisticRepeatInstall: true
 shellEmulator: true
 trustPolicy: no-downgrade
 overrides:
+  oxfmt@0.35.0>tinypool: ^2.1.2
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
 trustPolicyIgnoreAfter: 10080
 trustPolicyExclude:
